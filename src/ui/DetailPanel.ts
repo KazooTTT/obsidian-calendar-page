@@ -44,22 +44,18 @@ export function buildMonthPeriodEntries(
 	month: Moment,
 	notes: IndexedNotes,
 ): DetailEntry[] {
+	const currentMonth = month.clone().startOf('month');
 	const periods: Array<{ kind: Periodicity; date: Moment }> = [
-		{ kind: 'monthly', date: month.clone().endOf('month') },
-	];
-
-	if ((month.month() + 1) % 3 === 0) {
-		periods.push({
+		{ kind: 'monthly', date: currentMonth.clone().endOf('month') },
+		{
 			kind: 'quarterly',
-			date: month.clone().endOf('quarter'),
-		});
-	}
-	if (month.month() === 11) {
-		periods.push({
+			date: currentMonth.clone().endOf('quarter'),
+		},
+		{
 			kind: 'yearly',
-			date: month.clone().endOf('year'),
-		});
-	}
+			date: currentMonth.clone().endOf('year'),
+		},
+	];
 
 	return periods.map(({ kind, date }) => {
 		const file = notes[kind][getDateUid(date, kind)] ?? null;
