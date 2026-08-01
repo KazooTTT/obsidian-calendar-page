@@ -57,6 +57,7 @@ export interface DayMarkers {
 export interface DetailEntry {
 	kind: Periodicity;
 	label: string;
+	periodLabel?: string;
 	title: string | null;
 	dateRange: string | null;
 	exists: boolean;

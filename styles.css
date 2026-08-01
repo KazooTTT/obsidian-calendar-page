@@ -860,6 +860,13 @@
 	word-break: break-all;
 }
 
+.periodic-calendar-page__detail-card-period {
+	font-size: 0.9em;
+	font-weight: 600;
+	color: var(--text-normal);
+	word-break: break-word;
+}
+
 .periodic-calendar-page__detail-card-range {
 	font-size: 0.74em;
 	color: var(--text-muted);

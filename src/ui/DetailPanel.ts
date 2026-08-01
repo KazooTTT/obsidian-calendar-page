@@ -11,6 +11,20 @@ const DETAIL_ORDER: Periodicity[] = [
 	'yearly',
 ];
 
+function formatMonthPeriodLabel(
+	date: Moment,
+	kind: 'monthly' | 'quarterly' | 'yearly',
+): string {
+	switch (kind) {
+		case 'monthly':
+			return date.format('YYYY年M月');
+		case 'quarterly':
+			return `${date.format('YYYY')}年第${date.quarter()}季度`;
+		case 'yearly':
+			return date.format('YYYY年');
+	}
+}
+
 export interface DetailPanelActions {
 	onOpen: (path: string) => void;
 	onCreate: (kind: Periodicity, date: Moment) => void;
@@ -45,7 +59,10 @@ export function buildMonthPeriodEntries(
 	notes: IndexedNotes,
 ): DetailEntry[] {
 	const currentMonth = month.clone().startOf('month');
-	const periods: Array<{ kind: Periodicity; date: Moment }> = [
+	const periods: Array<{
+		kind: 'monthly' | 'quarterly' | 'yearly';
+		date: Moment;
+	}> = [
 		{ kind: 'monthly', date: currentMonth.clone().endOf('month') },
 		{
 			kind: 'quarterly',
@@ -62,6 +79,7 @@ export function buildMonthPeriodEntries(
 		return {
 			kind,
 			label: PERIODICITY_LABELS[kind],
+			periodLabel: formatMonthPeriodLabel(date, kind),
 			title: file?.basename ?? null,
 			dateRange: formatDetailRange(date, kind),
 			exists: !!file,
@@ -118,6 +136,12 @@ export class DetailPanel {
 		});
 
 		const body = header.createDiv('periodic-calendar-page__detail-card-body');
+		if (entry.periodLabel) {
+			body.createDiv({
+				cls: 'periodic-calendar-page__detail-card-period',
+				text: entry.periodLabel,
+			});
+		}
 		body.createDiv({
 			cls: 'periodic-calendar-page__detail-card-title',
 			text: entry.exists ? entry.title ?? '—' : '未创建',
