@@ -15,10 +15,13 @@ export class HoverPreview {
 
 	constructor(
 		private app: App,
-		parent: HTMLElement,
 		private component: Component,
 	) {
-		this.el = parent.createDiv('periodic-calendar-page__hover-preview');
+		// Keep the fixed-position preview in the document viewport's coordinate
+		// system. Obsidian view containers can create their own positioning context.
+		this.el = document.body.createDiv(
+			'periodic-calendar-page__hover-preview',
+		);
 		this.el.setAttr('role', 'dialog');
 		this.el.setAttr('aria-label', '笔记预览');
 		this.titleEl = this.el.createDiv(
@@ -47,6 +50,12 @@ export class HoverPreview {
 		this.clearTimers();
 		this.requestId++;
 		this.el.removeClass('is-visible');
+	}
+
+	dispose(): void {
+		this.clearTimers();
+		this.requestId++;
+		this.el.remove();
 	}
 
 	private scheduleOpen(

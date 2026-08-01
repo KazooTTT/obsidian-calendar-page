@@ -100,7 +100,7 @@ export class PeriodicCalendarView extends ItemView {
 		}
 
 		const menuActions = this.createMenuActions();
-		this.hoverPreview = new HoverPreview(this.app, container, this);
+		this.hoverPreview = new HoverPreview(this.app, this);
 
 		this.renderer = new CalendarRenderer(container, {
 			onBindPreview: (target, file, label) => {
@@ -354,7 +354,7 @@ export class PeriodicCalendarView extends ItemView {
 	}
 
 	async onClose(): Promise<void> {
-		this.hoverPreview?.hide();
+		this.hoverPreview?.dispose();
 		this.renderer = null;
 		this.statsRenderer = null;
 		this.detailPanel = null;
