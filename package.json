@@ -7,7 +7,12 @@
 	"scripts": {
 		"dev": "node esbuild.config.mjs",
 		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
-		"build:vault": "tsc -noEmit -skipLibCheck && VAULT_PLUGIN_DIR=../../content/.obsidian/plugins/periodic-calendar-page node esbuild.config.mjs production"
+		"build:vault": "tsc -noEmit -skipLibCheck && VAULT_PLUGIN_DIR=../../content/.obsidian/plugins/periodic-calendar-page node esbuild.config.mjs production",
+		"version": "node scripts/sync-versions.mjs",
+		"release": "bumpp package.json package-lock.json manifest.json --all --git-check --commit \"chore(release): %s\" --tag \"%s\" --push",
+		"release:patch": "bumpp package.json package-lock.json manifest.json --release patch --all --git-check --commit \"chore(release): %s\" --tag \"%s\" --push",
+		"release:minor": "bumpp package.json package-lock.json manifest.json --release minor --all --git-check --commit \"chore(release): %s\" --tag \"%s\" --push",
+		"release:major": "bumpp package.json package-lock.json manifest.json --release major --all --git-check --commit \"chore(release): %s\" --tag \"%s\" --push"
 	},
 	"repository": {
 		"type": "git",
@@ -16,6 +21,7 @@
 	"license": "MIT",
 	"devDependencies": {
 		"@types/node": "^22.15.17",
+		"bumpp": "^11.1.0",
 		"esbuild": "0.25.5",
 		"obsidian": "latest",
 		"typescript": "^5.8.3"

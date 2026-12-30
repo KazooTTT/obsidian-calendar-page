@@ -95,6 +95,14 @@ npm run build        # 构建到仓库根目录（main.js）
 npm run build:vault  # 同步到指定 vault 插件目录
 ```
 
+### 发布
+
+```bash
+npm run release:patch   # 或 release:minor / release:major
+```
+
+用 bumpp 同步升级 `package.json`、`package-lock.json`、`manifest.json` 与 `versions.json`（通过 `version` 脚本自动同步），创建不带 `v` 前缀的 SemVer tag（如 `0.8.22`）并推送后，`.github/workflows/release.yml` 会自动执行生产构建、元数据与产物校验，并发布正式 GitHub Release（附带 `main.js`、`manifest.json`、`styles.css`），供 Obsidian / BRAT 安装。
+
 更多文档：
 
 - [安装指南](docs/INSTALL.md)
@@ -131,3 +139,11 @@ See [docs/INSTALL.md](docs/INSTALL.md). Quick option: install via [BRAT](https:/
 
 - **打开日记日历** — Open calendar view
 - **打开记录统计** — Open statistics view
+
+### Release
+
+```bash
+npm run release:patch   # or release:minor / release:major
+```
+
+bumpp updates `package.json`, `package-lock.json`, `manifest.json`, and `versions.json`, then pushes a SemVer tag without a `v` prefix. GitHub Actions builds the plugin and publishes a GitHub Release with `main.js`, `manifest.json`, and `styles.css` for Obsidian / BRAT.
