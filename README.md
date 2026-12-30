@@ -1,14 +1,19 @@
 # KazooTTT Periodic Calendar Page
 
-[中文](#简介) · [English](#english)
+[中文](#功能) · [English](#english)
 
 Obsidian 全屏周期性笔记日历。从 [Periodic Notes](https://github.com/liamcain/obsidian-periodic-notes) 读取配置，在主编辑区展示日记、周报、月报、季报、年报，并提供记录统计视图。
+
+- **插件 ID**：`periodic-calendar-page`
+- **仓库**：https://github.com/KazooTTT/obsidian-calendar-page
+- **依赖**：[Periodic Notes](https://github.com/liamcain/obsidian-periodic-notes)（必需）
+- **最低版本**：Obsidian ≥ 1.5.0
 
 ![日历日视图](docs/screenshots/calendar-day-view.png)
 
 ![记录统计](docs/screenshots/stats-view.png)
 
-## 简介
+## 功能
 
 官方 Calendar 插件只完整支持日记和周报，且固定在侧边栏。本插件提供**主编辑区全屏**日历工作台，完整覆盖 Periodic Notes 的 5 类周期笔记，并支持缩放浏览与写作统计。
 
@@ -82,12 +87,7 @@ npm run build
 - 每年 3 张指标卡，柱图 hover 显示当月数据
 - 点击柱图月份 → 自动切回日历并定位该月
 
-## 依赖
-
-- [Periodic Notes](https://github.com/liamcain/obsidian-periodic-notes)（必需）
-- Obsidian ≥ 1.5.0
-
-## 开发
+## 开发与发布
 
 ```bash
 npm run dev          # watch 模式
@@ -117,13 +117,9 @@ npm run release:patch   # 或 release:minor / release:major
 - [ ] 缺失提醒、禁用旧 Calendar 插件
 - [ ] Obsidian 官方社区插件市场上架
 
-## 作者
+## 许可证
 
-[KazooTTT](https://kazoottt.top)
-
-## License
-
-MIT — see [LICENSE](LICENSE)
+[MIT](LICENSE) © 2026 KazooTTT
 
 ---
 
