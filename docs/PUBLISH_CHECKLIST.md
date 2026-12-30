@@ -26,8 +26,8 @@
 - [ ] 在 `obsidianmd/obsidian-releases` 提交 PR，添加插件条目
 - [ ] 准备插件市场用简短描述（英文）与标签
 - [ ] 确认 `manifest.json` 字段完整：`id`、`name`、`version`、`description`、`author`、`authorUrl`、`isDesktopOnly`
-- [ ] 每个新版本更新 `versions.json` 并打 Git tag
-- [ ] 考虑添加 GitHub Actions 自动构建 `main.js` 并发布 Release
+- [ ] 每个新版本运行 `npm run release:patch` / `release:minor` / `release:major`，由 bumpp 同步 `versions.json` 并打不带 `v` 前缀的 Git tag
+- [x] GitHub Actions 在 tag 推送后自动构建 `main.js` 并发布 Release
 
 ## 文档 / 推广（可选）
 
